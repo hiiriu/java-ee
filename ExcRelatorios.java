@@ -1,0 +1,58 @@
+/*HTTP Client em Java: O Automatizador de Relatórios da Citadela
+Fazer pedidos um a um no Bruno para saber quem está vivo ou morto no universo de Rick & Morty é trabalho de estagiário!
+Vamos usar o Java para analisar os primeiros 20 cidadãos do universo automaticamente.
+Modifiquem o código base em grupo para cumprir estes 4 objetivos:
+ 
+1. O Varredor de Portais (O Loop)
+O vosso programa deve analisar automaticamente os primeiros 20 cidadãos do universo. Criem um ciclo que faça o código Java disparar 20 pedidos HTTP seguidos, alterando o ID no fim do URL de forma dinâmica (do ID 1 ao 20).
+ 
+2. O Censo Demográfico (Lógica de Contagem) 
+Queremos estatísticas reais. O programa deve analisar o texto de cada resposta (JSON) e contar quantos cidadãos estão vivos e quantos estão mortos.
+No final do programa (fora do loop), imprimam o relatório final na consola:
+=> CENSO: Detetados X personagens VIVOS e Y personagens MORTOS nos primeiros 20 registos.
+ 
+3. Alerta de Segurança: Ameaça Alienígena 
+A Citadela precisa de monitorizar riscos biológicos. Se o vosso programa detetar um cidadão que seja da espécie Alien e que esteja Morto, deve imprimir um alerta imediato na consola:
+[PERIGO] Um Alien foi encontrado morto com o ID X! */
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class ExcRelatorios {
+
+    public static void main(String[] args) throws Exception {
+
+        int vivos = 0;
+        int mortos = 0;
+
+        for (int i = 1; i <= 20; i++) {
+
+            HttpClient client = HttpClient.newHttpClient();
+
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("https://rickandmortyapi.com/api/character/" + i))
+                    .GET()
+                    .build();
+
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+
+            String body = response.body();
+
+            if (body.contains("\"status\":\"Alive")) {
+                vivos++;
+            } else if (body.contains("\"status\":\"Dead")) {
+                mortos++;
+            }
+
+            if (body.contains("\"status\":\"Dead") && body.contains("\"species\":\"Alien")) {
+                System.out.println("[Perigo] Um Alien foi encontrado morto com o ID " + i + "!");
+            }
+        }
+
+        System.out.println("Alive:" + vivos);
+        System.out.println("Dead:" + mortos);
+
+    }
+}
