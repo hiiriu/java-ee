@@ -13,7 +13,15 @@ No final do programa (fora do loop), imprimam o relatório final na consola:
  
 3. Alerta de Segurança: Ameaça Alienígena 
 A Citadela precisa de monitorizar riscos biológicos. Se o vosso programa detetar um cidadão que seja da espécie Alien e que esteja Morto, deve imprimir um alerta imediato na consola:
-[PERIGO] Um Alien foi encontrado morto com o ID X! */
+[PERIGO] Um Alien foi encontrado morto com o ID X! 
+
+4. Análise Forense
+Se o vosso programa detetar um alien morto, deve iniciar uma investigação após o alerta para descobrir onde ele foi visto pela última vez.
+Isolem o URL do episódio e façam o Java disparar um segundo pedido HTTP para o URL do episódio que acabaram de descobrir.
+Extraiam o nome desse episódio e mostrem o veredicto no ecrã com este formato:
+[ALERTA FORENSE] O último registo do alien morto foi no episódio: '...'.
+*/
+
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -30,14 +38,14 @@ public class ExcRelatorios {
         for (int i = 1; i <= 20; i++) {
 
             HttpClient client = HttpClient.newHttpClient();
-
+            // 1
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create("https://rickandmortyapi.com/api/character/" + i))
                     .GET()
                     .build();
 
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-
+            // 2
             String body = response.body();
 
             if (body.contains("\"status\":\"Alive")) {
@@ -45,7 +53,7 @@ public class ExcRelatorios {
             } else if (body.contains("\"status\":\"Dead")) {
                 mortos++;
             }
-
+            // 3
             if (body.contains("\"status\":\"Dead") && body.contains("\"species\":\"Alien")) {
                 System.out.println("[Perigo] Um Alien foi encontrado morto com o ID " + i + "!");
             }
