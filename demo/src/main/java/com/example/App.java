@@ -9,52 +9,75 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet; 
+import jakarta.servlet.http.HttpServlet;
 //import jakarta.servlet.http.*; //buscar tudo dentro do jakarta - má prática pq nao precisamos de tudo
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.core.MediaType;
 
-@WebServlet("/")
+/*
+@WebServlet("/test")
 public class App extends HttpServlet {
 
     @Override 
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-       // super.doGet(req,resp);
+
+    //super.doGet(req,resp);
         resp.getWriter().write("----------------");
         resp.getWriter().write("Servlet Online!");
         resp.getWriter().write("----------------");
     }
-}  
+}
+*/
 
-/*public static void main( String[] args ) throws Exception {
-        String jsonString = "{\"id\":\"1\",\"nome\":\"Rodrigo\"}";
+@Path("/test{user}")
+public class App {
 
-        ObjectMapper mapper = new  ObjectMapper();
-       
-        try { //tenta correr o codigo
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public String ping(@QueryParam("id") int id, @PathParam("user") String user) { //devolve o que quisermos, Response é a mais correta
+     //buscar o parametro e parse automatioc
+        System.out.println("Olá!");
+        return "ID: " + id + "; user: " + user;
 
-            JsonNode jsonNode = mapper.readTree(jsonString);
+    }
+}
 
-            int id = jsonNode.get("id").asInt();//transformar json num inteiro
-            String nome = jsonNode.get("nome").asText();//transformar json num texto
-           
-            System.out.println( "id:" + id);
-            System.out.println( "nome: " + nome);
-
-        }//exceção da mais especifica à mais genérica
-       /*  catch(JsonMappingException me){  // se não correr correr este codigo
-            System.out.println( "Erro a mapear a String Json" );
-        }
-        catch(JsonProcessingException pe){  // se não correr correr este codigo
-             System.out.println( "Erro a processar a String Json" );
-        }
-        catch (Exception e){
-             System.out.println( "Exception Genérica");
-        }
-
-       
-
-        System.out.println( "Hello World!" );
-
-    }*/
-
+/*
+ * public static void main( String[] args ) throws Exception {
+ * String jsonString = "{\"id\":\"1\",\"nome\":\"Rodrigo\"}";
+ * 
+ * ObjectMapper mapper = new ObjectMapper();
+ * 
+ * try { //tenta correr o codigo
+ * 
+ * JsonNode jsonNode = mapper.readTree(jsonString);
+ * 
+ * int id = jsonNode.get("id").asInt();//transformar json num inteiro
+ * String nome = jsonNode.get("nome").asText();//transformar json num texto
+ * 
+ * System.out.println( "id:" + id);
+ * System.out.println( "nome: " + nome);
+ * 
+ * }//exceção da mais especifica à mais genérica
+ * /* catch(JsonMappingException me){ // se não correr correr este codigo
+ * System.out.println( "Erro a mapear a String Json" );
+ * }
+ * catch(JsonProcessingException pe){ // se não correr correr este codigo
+ * System.out.println( "Erro a processar a String Json" );
+ * }
+ * catch (Exception e){
+ * System.out.println( "Exception Genérica");
+ * }
+ * 
+ * 
+ * 
+ * System.out.println( "Hello World!" );
+ * 
+ * }
+ */

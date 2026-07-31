@@ -1,0 +1,6 @@
+127.0.0.1 - - [31/Jul/2026:13:59:44 +0100] "GET /api/census?offset=21&limit=40 HTTP/1.1" 200 450
+127.0.0.1 - - [31/Jul/2026:14:00:10 +0100] "GET /api/census?offset=40&limit=50 HTTP/1.1" 200 448
+127.0.0.1 - - [31/Jul/2026:14:00:21 +0100] "GET /api/census?offset=21&limit=50 HTTP/1.1" 200 450
+127.0.0.1 - - [31/Jul/2026:14:00:41 +0100] "GET /api/census?offset=1&limit=50 HTTP/1.1" 200 165
+127.0.0.1 - - [31/Jul/2026:14:00:53 +0100] "GET /api/census?offset=45&limit=50 HTTP/1.1" 200 448
+127.0.0.1 - - [31/Jul/2026:14:01:03 +0100] "GET /api/census?offset=35&limit=50 HTTP/1.1" 200 298
