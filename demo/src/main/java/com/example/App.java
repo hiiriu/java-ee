@@ -35,15 +35,42 @@ public class App extends HttpServlet {
 }
 */
 
-@Path("/test{user}")
+@Path("/test")
+
 public class App {
 
+    public class Animal {
+        private int nPatas;
+        private String nome;
+
+        private getnPatas(int patas){
+            this.patas = patas;
+        }
+
+        private getNome(String nome){
+            this.nome = nome;
+        }
+
+    }
+
     @GET
-    @Produces(MediaType.APPLICATION_JSON)
-    public String ping(@QueryParam("id") int id, @PathParam("user") String user) { //devolve o que quisermos, Response é a mais correta
-     //buscar o parametro e parse automatioc
+    // @Produces(MediaType.APPLICATION_JSON)
+    public void ping() { // devolve o que quisermos, Response é a mais correta
+        // buscar o parametro e parse automatioc
         System.out.println("Olá!");
-        return "ID: " + id + "; user: " + user;
+        // return "ID: " + id + "; user: " + user;
+
+        // String string = "123";
+        // String string2 = "123";
+
+        Animal novoAnimal = new Animal(2, "passaro");
+       
+        novoAnimal.setnPatas(4);
+
+        System.out.println(novoAnimal.getNome());
+        System.out.println(novoAnimal.getnPatas());
+        System.out.println(novoAnimal);
+        System.out.println(novoAnimal.toString());
 
     }
 }
