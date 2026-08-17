@@ -1,1 +1,5 @@
-127.0.0.1 - - [17/Aug/2026:10:28:11 +0100] "GET /api/personagem HTTP/1.1" 204 -
+127.0.0.1 - - [17/Aug/2026:11:43:50 +0100] "POST /api/personagem HTTP/1.1" 204 -
+127.0.0.1 - - [17/Aug/2026:11:44:01 +0100] "GET /api/personagem HTTP/1.1" 200 48
+127.0.0.1 - - [17/Aug/2026:11:44:09 +0100] "POST /api/personagem HTTP/1.1" 204 -
+127.0.0.1 - - [17/Aug/2026:11:44:17 +0100] "POST /api/personagem HTTP/1.1" 204 -
+127.0.0.1 - - [17/Aug/2026:11:44:20 +0100] "GET /api/personagem HTTP/1.1" 200 120

@@ -5,14 +5,12 @@ info:
 
 http:
   method: GET
-  url: http://localhost:8080/api/census?offset=35&limit=50
-  params:
-    - name: offset
-      value: "35"
-      type: query
-    - name: limit
-      value: "50"
-      type: query
+  url: http://localhost:8080/api/personagem
+  body:
+    type: json
+    data: |+
+      {"nome": "Maria", "especie": "humana"}
+
   auth: inherit
 
 settings:
