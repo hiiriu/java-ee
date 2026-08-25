@@ -2,3 +2,4 @@ com\classes\Repository.class
 com\classes\Controller.class
 com\classes\personagem.class
 com\classes\RestApplication.class
+com\classes\Service.class
